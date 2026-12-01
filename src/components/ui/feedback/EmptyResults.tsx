@@ -1,7 +1,15 @@
 import { Box, Card, Stack, Text } from "@mantine/core";
 import { IconExclamationMark } from "@tabler/icons-react";
 
-const EmptyResults = () => {
+type EmptyResultsProps = {
+  title?: string;
+  message?: string;
+};
+
+const EmptyResults = ({
+  title = "Nu s-au găsit rezultate",
+  message = "Nu există anunțuri care să corespundă căutării tale. Încearcă alte filtre sau o căutare diferită.",
+}: EmptyResultsProps) => {
   return (
     <Card
       p="xl"
@@ -29,12 +37,11 @@ const EmptyResults = () => {
         </Box>
 
         <Text fw={700} fz="lg" c="dark">
-          Nu s-au găsit rezultate
+          {title}
         </Text>
 
         <Text c="dimmed" ta="center" maw={420}>
-          Nu există anunțuri care să corespundă căutării tale. Încearcă alte
-          filtre sau o căutare diferită.
+          {message}
         </Text>
       </Stack>
     </Card>
