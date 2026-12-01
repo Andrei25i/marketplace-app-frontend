@@ -1,3 +1,5 @@
+import type { RatingSummary } from "./reviews.type";
+
 export interface RegisterDTO {
   first_name: string;
   last_name: string;
@@ -17,6 +19,10 @@ export interface PublicUser {
   first_name: string;
   last_name: string;
   created_at: string;
+}
+
+export interface PublicProfile extends PublicUser {
+  rating: RatingSummary;
 }
 
 export interface User extends PublicUser {

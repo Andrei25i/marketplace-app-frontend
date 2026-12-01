@@ -1,4 +1,5 @@
 import type { CategoryDTO } from "./category.type";
+import type { RatingSummary } from "./reviews.type";
 
 export type AdSortOption =
   | "price_asc"
@@ -93,6 +94,7 @@ export type AdUserDTO = {
   first_name: string;
   last_name: string;
   email: string;
+  rating: RatingSummary;
 };
 
 export type AdDetailsDTO = Omit<AdDTO, "category_id" | "user_id"> & {
