@@ -1,6 +1,7 @@
 import RatingStars from "@/components/ui/feedback/RatingStars";
 import type { AdDetailsDTO } from "@/types/ads.type";
 import {
+  Anchor,
   Avatar,
   Badge,
   Button,
@@ -9,7 +10,6 @@ import {
   Flex,
   Group,
   Stack,
-  Text,
 } from "@mantine/core";
 import { IconShoppingBag } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
@@ -22,6 +22,8 @@ const SellerInfoCard = ({ ad }: SellerInfoCardProps) => {
   const sellerName = `${ad.user.first_name} ${ad.user.last_name}`;
   const initials =
     `${ad.user.first_name[0]}${ad.user.last_name[0]}`.toUpperCase();
+  const profileTo = `/user/${ad.user.id}`;
+  const reviewsTo = `${profileTo}/reviews`;
 
   return (
     <Card withBorder p={{ base: "md", sm: "xl" }} mt="md">
@@ -32,27 +34,46 @@ const SellerInfoCard = ({ ad }: SellerInfoCardProps) => {
           direction={{ base: "column", xs: "row" }}
           gap="md"
         >
-          <Link
-            to={`/user/${ad.user.id}`}
-            style={{
-              color: "inherit",
-              textDecoration: "none",
-            }}
-          >
-            <Group gap="md">
-              <Avatar size={46} radius="xl" color="primary.2" c="primary.6">
-                {initials}
-              </Avatar>
+          <Group gap="md" wrap="nowrap">
+            <Avatar
+              component={Link}
+              to={profileTo}
+              size={46}
+              radius="xl"
+              color="primary.2"
+              c="primary.6"
+              aria-label={`Profilul lui ${sellerName}`}
+            >
+              {initials}
+            </Avatar>
 
-              <Stack gap={2}>
-                <Text fw={700} size="lg">
-                  {sellerName}
-                </Text>
+            <Stack gap={2}>
+              <Anchor
+                component={Link}
+                to={profileTo}
+                c="inherit"
+                underline="hover"
+                fw={700}
+                size="lg"
+              >
+                {sellerName}
+              </Anchor>
 
-                <RatingStars score={4.5} reviewCount={126} />
-              </Stack>
-            </Group>
-          </Link>
+              <Anchor
+                component={Link}
+                to={reviewsTo}
+                c="inherit"
+                underline="never"
+                w="fit-content"
+                aria-label={`Vezi recenziile lui ${sellerName}`}
+              >
+                <RatingStars
+                  score={ad.user.rating.average}
+                  reviewCount={ad.user.rating.count}
+                />
+              </Anchor>
+            </Stack>
+          </Group>
 
           <Badge
             variant="light"

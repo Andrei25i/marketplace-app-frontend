@@ -21,6 +21,8 @@ import EditAd from "@/pages/post/EditAd";
 import ChangePassword from "@/pages/profile/ChangePassword";
 import ActiveSessions from "@/pages/profile/ActiveSessions";
 import Messages from "@/pages/messages/Messages";
+import SellerReviews from "@/pages/reviews/SellerReviews";
+import MyReviews from "@/pages/profile/MyReviews";
 
 const router = createBrowserRouter([
   {
@@ -51,6 +53,10 @@ const router = createBrowserRouter([
         path: "user/:id/ads",
         element: <UserAds />,
       },
+      {
+        path: "user/:id/reviews",
+        element: <SellerReviews />,
+      },
 
       {
         element: <ProtectedRoute />,
@@ -73,6 +79,10 @@ const router = createBrowserRouter([
           {
             path: "profile/favorites",
             element: <FavoriteAds />,
+          },
+          {
+            path: "profile/reviews",
+            element: <MyReviews />,
           },
           { path: "messages/:conversationId?", element: <Messages /> },
         ],

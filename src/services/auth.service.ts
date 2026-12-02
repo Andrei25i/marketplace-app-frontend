@@ -7,7 +7,7 @@ import type {
   ChangePasswordData,
   LoginDTO,
   MessageResponse,
-  PublicUser,
+  PublicProfile,
   RegisterDTO,
   ResetPasswordData,
   UpdateUserData,
@@ -103,8 +103,8 @@ export const authService = {
     await api.delete("/auth/sessions");
   },
 
-  getPublicUser: async (id: string): Promise<PublicUser> => {
-    const { data } = await api.get<PublicUser>(`/user/${id}`);
+  getPublicUser: async (id: string): Promise<PublicProfile> => {
+    const { data } = await api.get<PublicProfile>(`/user/${id}`);
     return data;
   },
 };

@@ -2,14 +2,15 @@ import type { PublicUser } from "@/types/auth.type";
 import { Avatar, Box, Divider, Flex, Paper, Stack } from "@mantine/core";
 import ProfileInfo from "./ProfileInfo";
 import type { ReactNode } from "react";
+import type { RatingSummary } from "@/types/reviews.type";
 
 type ProfileHeaderProps = {
   user: PublicUser;
   showPrivateDetails?: boolean;
   actions?: ReactNode;
   menu?: ReactNode;
-  rating?: number;
-  reviewCount?: number;
+  rating?: RatingSummary;
+  reviewsTo: string;
 };
 
 const ProfileHeader = ({
@@ -17,8 +18,8 @@ const ProfileHeader = ({
   showPrivateDetails = false,
   actions,
   menu,
-  rating = 0,
-  reviewCount = 0,
+  rating,
+  reviewsTo,
 }: ProfileHeaderProps) => {
   const initials =
     `${user.first_name.charAt(0)}${user.last_name.charAt(0)}`.toUpperCase();
@@ -57,7 +58,7 @@ const ProfileHeader = ({
             user={user}
             showPrivateDetails={showPrivateDetails}
             rating={rating}
-            reviewCount={reviewCount}
+            reviewsTo={reviewsTo}
           />
 
           {actions && (
