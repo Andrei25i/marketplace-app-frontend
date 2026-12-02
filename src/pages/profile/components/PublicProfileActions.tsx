@@ -1,11 +1,13 @@
+import ReviewButton from "@/components/reviews/ReviewButton";
 import useStartConversation from "@/hooks/chat/useStartConversation";
 import { useAuthStore } from "@/store/useAuthStore";
 import { Button, Stack } from "@mantine/core";
-import { IconMessage, IconStar } from "@tabler/icons-react";
+import { IconMessage } from "@tabler/icons-react";
 
 type PublicProfileActionsProps = {
   userId: string;
 };
+
 const PublicProfileActions = ({ userId }: PublicProfileActionsProps) => {
   const currentUserId = useAuthStore((state) => state.user?.id);
   const isOwnProfile =
@@ -26,9 +28,7 @@ const PublicProfileActions = ({ userId }: PublicProfileActionsProps) => {
         </Button>
       )}
 
-      <Button fullWidth variant="default" leftSection={<IconStar size={16} />}>
-        Lasă recenzie
-      </Button>
+      <ReviewButton sellerId={userId} fullWidth />
     </Stack>
   );
 };

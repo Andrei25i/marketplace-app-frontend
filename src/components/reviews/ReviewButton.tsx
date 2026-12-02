@@ -9,15 +9,10 @@ import ReviewFormModal from "./ReviewFormModal";
 
 type ReviewButtonProps = {
   sellerId: string;
-  sellerName: string;
   fullWidth?: boolean;
 };
 
-const ReviewButton = ({
-  sellerId,
-  sellerName,
-  fullWidth = false,
-}: ReviewButtonProps) => {
+const ReviewButton = ({ sellerId, fullWidth = false }: ReviewButtonProps) => {
   const currentUserId = useCurrentUserId();
   const navigate = useNavigate();
   const location = useLocation();
@@ -43,6 +38,7 @@ const ReviewButton = ({
       <Button
         fullWidth={fullWidth}
         variant="default"
+        c="gray.8"
         leftSection={review ? <IconPencil size={16} /> : <IconStar size={16} />}
         loading={isLoading}
         onClick={handleClick}
@@ -54,7 +50,6 @@ const ReviewButton = ({
         opened={opened}
         onClose={() => setOpened(false)}
         sellerId={sellerId}
-        sellerName={sellerName}
         review={editing}
       />
     </>

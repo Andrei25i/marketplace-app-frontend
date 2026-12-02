@@ -62,7 +62,6 @@ const WrittenReviewsTab = ({
             opened={modal === "edit"}
             onClose={closeModal}
             sellerId={selected.seller.id}
-            sellerName={`${selected.seller.first_name} ${selected.seller.last_name}`}
             review={selected}
           />
 

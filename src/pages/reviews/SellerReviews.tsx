@@ -44,7 +44,7 @@ const SellerReviews = () => {
             </Skeleton>
           )}
 
-          {id && user && <ReviewButton sellerId={id} sellerName={sellerName} />}
+          {id && user && <ReviewButton sellerId={id} />}
         </Group>
 
         {id && (

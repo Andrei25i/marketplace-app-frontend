@@ -9,7 +9,6 @@ type ReviewFormModalProps = {
   opened: boolean;
   onClose: () => void;
   sellerId: string;
-  sellerName: string;
   review: { id: string; rating: number; comment: string | null } | null;
 };
 
@@ -17,7 +16,6 @@ const ReviewFormModal = ({
   opened,
   onClose,
   sellerId,
-  sellerName,
   review,
 }: ReviewFormModalProps) => {
   const { createReview, updateReview } = useReviewMutations();
@@ -43,10 +41,10 @@ const ReviewFormModal = ({
     }
 
     notifications.show({
-      title: review ? "Recenzie modificată" : "Recenzie trimisă",
+      title: review ? "Recenzie actualizată" : "Recenzie publicată",
       message: review
-        ? "Modificările au fost salvate."
-        : "Îți mulțumim pentru recenzie.",
+        ? "Modificările au fost salvate cu succes."
+        : "Recenzia a fost publicată cu succes.",
       color: "green",
     });
     onClose();
@@ -59,7 +57,7 @@ const ReviewFormModal = ({
       centered
       title={
         <Text fw={700} size="lg">
-          {review ? "Modifică recenzia" : "Lasă o recenzie"} pentru {sellerName}
+          {review ? "Modifică recenzia" : "Lasă o recenzie"}
         </Text>
       }
       closeOnClickOutside={!isSubmitting}
