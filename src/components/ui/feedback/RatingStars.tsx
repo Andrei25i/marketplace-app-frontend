@@ -1,5 +1,5 @@
-import { Group, Text } from "@mantine/core";
-import { IconStar, IconStarHalf } from "@tabler/icons-react";
+import { formatReviewCount } from "@/utils/review.util";
+import { Group, Rating, Text } from "@mantine/core";
 
 type RatingStarsProps = {
   score: number;
@@ -7,36 +7,28 @@ type RatingStarsProps = {
 };
 
 const RatingStars = ({ score, reviewCount }: RatingStarsProps) => {
-  const normalizedScore = Math.min(5, Math.max(0, Math.round(score * 2) / 2));
-  const fullStars = Math.floor(normalizedScore);
-  const hasHalfStar = normalizedScore % 1 === 0.5;
-  const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+  if (reviewCount === 0) {
+    return (
+      <Text size="xs" c="dimmed">
+        Fără recenzii
+      </Text>
+    );
+  }
 
   return (
-    <Group
-      gap={2}
-      wrap="nowrap"
-      c="primary.6"
-      aria-label={`Scor ${score} din 5, ${reviewCount} recenzii`}
-    >
-      {Array.from({ length: fullStars }, (_, index) => (
-        <IconStar key={`full-${index}`} size={12} fill="currentColor" />
-      ))}
-
-      {hasHalfStar && (
-        <IconStarHalf size={12} fill="currentColor" aria-hidden />
-      )}
-
-      {Array.from({ length: emptyStars }, (_, index) => (
-        <IconStar
-          key={`empty-${index}`}
-          size={14}
-          color="var(--mantine-color-gray-5)"
-        />
-      ))}
-
-      <Text size="xs" c="dimmed" ml={3}>
-        ({reviewCount} recenzii)
+    <Group gap={6} wrap="nowrap">
+      <Rating
+        value={score}
+        fractions={2}
+        readOnly
+        size="xs"
+        color="primary.6"
+      />
+      <Text size="xs" fw={600} c="dark.6">
+        {score.toFixed(1)}
+      </Text>
+      <Text size="xs" c="dimmed">
+        ({formatReviewCount(reviewCount)})
       </Text>
     </Group>
   );
