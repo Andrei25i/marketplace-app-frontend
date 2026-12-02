@@ -24,6 +24,8 @@ const ReviewButton = ({ sellerId, fullWidth = false }: ReviewButtonProps) => {
   if (currentUserId === sellerId) return null;
 
   const handleClick = () => {
+    if (isLoading) return;
+
     if (!currentUserId) {
       navigate("/login", { state: { from: location } });
       return;
@@ -40,7 +42,6 @@ const ReviewButton = ({ sellerId, fullWidth = false }: ReviewButtonProps) => {
         variant="default"
         c="gray.8"
         leftSection={review ? <IconPencil size={16} /> : <IconStar size={16} />}
-        loading={isLoading}
         onClick={handleClick}
       >
         {review ? "Modifică recenzia" : "Lasă recenzie"}
