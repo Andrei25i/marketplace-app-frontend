@@ -57,17 +57,17 @@ const ProfileActions = () => {
           </Menu.Item>
 
           <Menu.Item
-            leftSection={<IconDevices size={16} />}
-            onClick={() => navigate("/profile/sessions")}
-          >
-            Sesiuni active
-          </Menu.Item>
-
-          <Menu.Item
             leftSection={<IconStar size={16} />}
             onClick={() => navigate("/profile/reviews")}
           >
             Recenziile mele
+          </Menu.Item>
+
+          <Menu.Item
+            leftSection={<IconDevices size={16} />}
+            onClick={() => navigate("/profile/sessions")}
+          >
+            Sesiuni active
           </Menu.Item>
 
           <Menu.Item
