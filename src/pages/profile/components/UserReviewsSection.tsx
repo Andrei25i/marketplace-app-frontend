@@ -1,4 +1,4 @@
-import ReviewCard from "@/components/reviews/ReviewCard";
+import ReceivedReviewCard from "@/components/reviews/ReceivedReviewCard";
 import ReviewCardSkeleton from "@/components/reviews/ReviewCardSkeleton";
 import RequestErrorAlert from "@/components/ui/feedback/RequestErrorAlert";
 import useSellerReviews from "@/hooks/reviews/useSellerReviews";
@@ -90,10 +90,10 @@ const UserReviewsSection = ({
       ) : (
         <SimpleGrid cols={GRID_COLS}>
           {reviews.slice(0, PREVIEW_COUNT).map((review) => (
-            <ReviewCard
+            <ReceivedReviewCard
               key={review.id}
               review={review}
-              user={review.reviewer}
+              sellerId={userId}
             />
           ))}
         </SimpleGrid>

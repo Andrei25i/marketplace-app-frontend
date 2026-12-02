@@ -4,8 +4,8 @@ import { Skeleton, Stack } from "@mantine/core";
 import RatingSummaryCard from "./RatingSummaryCard";
 import ReviewsToolbar from "./ReviewsToolbar";
 import ReviewsList from "./ReviewsList";
-import ReviewCard from "./ReviewCard";
 import { getFilteredEmptyMessage } from "@/utils/review.util";
+import ReceivedReviewCard from "./ReceivedReviewCard";
 
 type ReceivedReviewsProps = {
   sellerId: string;
@@ -41,7 +41,7 @@ const ReceivedReviews = ({
       <ReviewsList
         list={list}
         renderReview={(review) => (
-          <ReviewCard review={review} user={review.reviewer} />
+          <ReceivedReviewCard review={review} sellerId={sellerId} />
         )}
         emptyTitle="Nicio recenzie"
         emptyMessage={
