@@ -5,6 +5,7 @@ import {
   IconEdit,
   IconKey,
   IconLogout,
+  IconStar,
   IconTrash,
 } from "@tabler/icons-react";
 import { useState } from "react";
@@ -60,6 +61,13 @@ const ProfileActions = () => {
             onClick={() => navigate("/profile/sessions")}
           >
             Sesiuni active
+          </Menu.Item>
+
+          <Menu.Item
+            leftSection={<IconStar size={16} />}
+            onClick={() => navigate("/profile/reviews")}
+          >
+            Recenziile mele
           </Menu.Item>
 
           <Menu.Item

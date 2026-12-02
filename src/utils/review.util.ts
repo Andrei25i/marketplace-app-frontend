@@ -38,3 +38,6 @@ export const buildUpdatePayload = (
 
   return payload;
 };
+
+export const getFilteredEmptyMessage = (rating: number): string =>
+  `Nu există recenzii cu ${rating} ${rating === 1 ? "stea" : "stele"}. Încearcă alt filtru.`;

@@ -1,21 +1,16 @@
-import { useParams } from "react-router-dom";
+import BackButton from "@/components/navigation/BackButton";
+import ReceivedReviews from "@/components/reviews/ReceivedReviews";
+import ReviewButton from "@/components/reviews/ReviewButton";
+import RequestErrorAlert from "@/components/ui/feedback/RequestErrorAlert";
 import usePublicUser from "@/hooks/auth/usePublicUser";
 import useReviewParams from "@/hooks/reviews/useReviewParams";
-import useSellerReviews from "@/hooks/reviews/useSellerReviews";
 import { Center, Group, Skeleton, Stack, Title } from "@mantine/core";
-import RequestErrorAlert from "@/components/ui/feedback/RequestErrorAlert";
-import BackButton from "@/components/navigation/BackButton";
-import ReviewButton from "@/components/reviews/ReviewButton";
-import RatingSummaryCard from "@/components/reviews/RatingSummaryCard";
-import ReviewsToolbar from "@/components/reviews/ReviewsToolbar";
-import ReviewsList from "@/components/reviews/ReviewsList";
-import ReviewCard from "@/components/reviews/ReviewCard";
+import { useParams } from "react-router-dom";
 
 const SellerReviews = () => {
   const { id } = useParams<{ id: string }>();
   const { user, isLoading, error, refetch } = usePublicUser(id);
   const { params, setParams } = useReviewParams();
-  const list = useSellerReviews(id, params);
 
   if (!isLoading && (error || !user)) {
     return (
@@ -30,10 +25,6 @@ const SellerReviews = () => {
   }
 
   const sellerName = user ? `${user.first_name} ${user.last_name}` : "";
-
-  const emptyMessage = params.rating
-    ? `Nu există recenzii cu ${params.rating} ${params.rating === 1 ? "stea" : "stele"}. Încearcă alt filtru.`
-    : "Acest utilizator nu a primit încă nicio recenzie.";
 
   return (
     <>
@@ -56,26 +47,15 @@ const SellerReviews = () => {
           {id && user && <ReviewButton sellerId={id} sellerName={sellerName} />}
         </Group>
 
-        {user ? (
-          <RatingSummaryCard
-            rating={user.rating}
-            selected={params.rating}
-            onSelect={(rating) => setParams({ ...params, rating })}
+        {id && (
+          <ReceivedReviews
+            sellerId={id}
+            rating={user?.rating ?? null}
+            params={params}
+            onParamsChange={setParams}
+            emptyMessage="Acest utilizator nu a primit încă nicio recenzie."
           />
-        ) : (
-          <Skeleton height={180} radius="md" />
         )}
-
-        <ReviewsToolbar value={params} onChange={setParams} />
-
-        <ReviewsList
-          list={list}
-          renderReview={(review) => (
-            <ReviewCard review={review} user={review.reviewer} />
-          )}
-          emptyTitle="Nicio recenzie"
-          emptyMessage={emptyMessage}
-        />
       </Stack>
     </>
   );
