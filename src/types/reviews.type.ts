@@ -6,8 +6,8 @@ export type ReviewSortOption =
 export const REVIEW_SORT_OPTIONS = [
   { value: "date_desc", label: "Cele mai noi" },
   { value: "date_asc", label: "Cele mai vechi" },
-  { value: "rating_desc", label: "Cele mai bune" },
-  { value: "rating_asc", label: "Cele mai rele" },
+  { value: "rating_desc", label: "Note descrescătoare" },
+  { value: "rating_asc", label: "Note crescătoare" },
 ] as const satisfies ReadonlyArray<{
   value: ReviewSortOption;
   label: string;
