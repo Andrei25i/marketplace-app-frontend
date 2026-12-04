@@ -25,10 +25,13 @@ export interface PublicProfile extends PublicUser {
   rating: RatingSummary;
 }
 
+export type UserRole = "user" | "admin";
+
 export interface User extends PublicUser {
   email: string;
   phone_number: string;
   city: string;
+  role: UserRole;
   updated_at: string;
 }
 
