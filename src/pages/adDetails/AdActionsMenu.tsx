@@ -1,6 +1,8 @@
 import { ActionIcon, Group, Menu } from "@mantine/core";
 import {
   IconDotsVertical,
+  IconEye,
+  IconEyeOff,
   IconPencil,
   IconShieldCheck,
   IconTrash,
@@ -9,14 +11,18 @@ import {
 type AdActionsMenuProps = {
   canEdit: boolean;
   isModeration: boolean;
+  isActive: boolean;
   onEdit: () => void;
+  onToggleActive: () => void;
   onDelete: () => void;
 };
 
 const AdActionsMenu = ({
   canEdit,
   isModeration,
+  isActive,
   onEdit,
+  onToggleActive,
   onDelete,
 }: AdActionsMenuProps) => {
   return (
@@ -39,6 +45,16 @@ const AdActionsMenu = ({
             <Menu.Item leftSection={<IconPencil size={16} />} onClick={onEdit}>
               Modifică anunțul
             </Menu.Item>
+
+            <Menu.Item
+              leftSection={
+                isActive ? <IconEyeOff size={16} /> : <IconEye size={16} />
+              }
+              onClick={onToggleActive}
+            >
+              {isActive ? "Dezactivează anunțul" : "Reactivează anunțul"}
+            </Menu.Item>
+
             <Menu.Divider />
           </>
         )}

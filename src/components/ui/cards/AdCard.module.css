@@ -66,6 +66,18 @@
   background-color: var(--mantine-color-gray-3);
 }
 
+.inactive .image {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.inactiveBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+}
+
 .favoriteSubtle {
   @media (max-width: 400px) {
     width: 30px;

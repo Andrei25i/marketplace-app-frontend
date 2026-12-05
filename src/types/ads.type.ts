@@ -70,6 +70,12 @@ export type AdDTO = {
   city: string;
   user_id: string;
   created_at: string;
+  deactivated_at: string | null;
+};
+
+export type AdStatusResponse = {
+  id: string;
+  deactivated_at: string | null;
 };
 
 export type CreateAdDTO = {
