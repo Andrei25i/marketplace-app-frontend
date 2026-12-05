@@ -3,6 +3,7 @@ import type {
   AdDetailsDTO,
   AdDTO,
   AdImage,
+  AdStatusResponse,
   CreateAdDTO,
   DeleteAdPayload,
   DeleteAdResponse,
@@ -61,5 +62,19 @@ export const adsService = {
     await api.delete("/listings/photos", {
       data: { publicIds },
     });
+  },
+
+  deactivate: async (id: string): Promise<AdStatusResponse> => {
+    const response = await api.patch<AdStatusResponse>(
+      `listings/${id}/deactivate`,
+    );
+    return response.data;
+  },
+
+  activate: async (id: string): Promise<AdStatusResponse> => {
+    const response = await api.patch<AdStatusResponse>(
+      `/listings/${id}/activate`,
+    );
+    return response.data;
   },
 };

@@ -1,5 +1,5 @@
-import { Card, Text, Group, Stack } from "@mantine/core";
-import { IconMapPin } from "@tabler/icons-react";
+import { Card, Text, Group, Stack, Badge } from "@mantine/core";
+import { IconEyeOff, IconMapPin } from "@tabler/icons-react";
 import classes from "./AdCard.module.css";
 import type { AdDTO } from "@/types/ads.type";
 import { Link } from "react-router-dom";
@@ -15,6 +15,7 @@ export interface AdCardProps {
 
 const AdCard = ({ ad }: AdCardProps) => {
   const isMobile = useMediaQuery("(max-width: 530px)");
+  const isInactive = ad.deactivated_at !== null;
 
   return (
     <Card
@@ -22,7 +23,7 @@ const AdCard = ({ ad }: AdCardProps) => {
       to={`/ads/${ad.id}`}
       withBorder
       radius="md"
-      className={classes.card}
+      className={`${classes.card} ${isInactive ? classes.inactive : ""}`}
       padding={0}
     >
       <Card.Section className={classes.imageSection}>
@@ -33,7 +34,19 @@ const AdCard = ({ ad }: AdCardProps) => {
           loading="lazy"
         />
 
-        <FavoriteButton adId={ad.id} />
+        {isInactive ? (
+          <Badge
+            className={classes.inactiveBadge}
+            color="dark"
+            variant="filled"
+            size="sm"
+            leftSection={<IconEyeOff size={12} />}
+          >
+            inactiv
+          </Badge>
+        ) : (
+          <FavoriteButton adId={ad.id} />
+        )}
       </Card.Section>
 
       <Stack gap="xs" p="xs" style={{ flexGrow: 1 }}>
