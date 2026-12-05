@@ -11,9 +11,14 @@ import { useAnimate } from "motion/react";
 type FavoriteButtonProps = {
   adId: string;
   variant?: "icon" | "subtle";
+  disabled?: boolean;
 };
 
-const FavoriteButton = ({ adId, variant = "icon" }: FavoriteButtonProps) => {
+const FavoriteButton = ({
+  adId,
+  variant = "icon",
+  disabled = false,
+}: FavoriteButtonProps) => {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const isLoaded = useFavoriteAdsStore((state) => state.isLoaded);
   const isFavorite = useFavoriteAdsStore((state) => state.isFavorite(adId));
@@ -80,6 +85,7 @@ const FavoriteButton = ({ adId, variant = "icon" }: FavoriteButtonProps) => {
           isFavorite ? "Elimină de la favorite" : "Adaugă la favorite"
         }
         onClick={handleClick}
+        disabled={disabled}
       >
         {isFavorite ? "Salvat" : "Salvează"}
       </Button>
