@@ -38,7 +38,11 @@ const AdDetailsCard = ({ ad }: AdDetailsCardProps) => {
           >
             {ad.category.name}
           </Button>
-          <FavoriteButton adId={ad.id} variant="subtle" />
+          <FavoriteButton
+            adId={ad.id}
+            variant="subtle"
+            disabled={ad.deactivated_at !== null}
+          />
         </Group>
 
         <Title order={1} size="h3" lineClamp={2}>
