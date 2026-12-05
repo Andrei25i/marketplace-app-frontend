@@ -101,3 +101,21 @@ export type AdDetailsDTO = Omit<AdDTO, "category_id" | "user_id"> & {
   category: CategoryDTO;
   user: AdUserDTO;
 };
+
+export type AdRemovalReason =
+  "prohibited" | "misleading" | "spam" | "inappropriate" | "other";
+
+export const AD_REMOVAL_REASONS = [
+  { value: "prohibited", label: "Produs sau serviciu interzis" },
+  { value: "misleading", label: "Informații false sau înșelătoare" },
+  { value: "spam", label: "Spam sau anunț duplicat" },
+  { value: "inappropriate", label: "Conținut nepotrivit (text sau imagini)" },
+  { value: "other", label: "Alt motiv" },
+] as const satisfies ReadonlyArray<{ value: AdRemovalReason; label: string }>;
+
+export const AD_REMOVAL_NOTE_MAX = 500;
+
+export type DeleteAdPayload = {
+  reason: AdRemovalReason;
+  note?: string;
+};
