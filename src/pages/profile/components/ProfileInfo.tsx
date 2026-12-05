@@ -1,3 +1,4 @@
+import AdminBadge from "@/components/ui/AdminBadge";
 import type { PublicUser, User } from "@/types/auth.type";
 import type { RatingSummary } from "@/types/reviews.type";
 import { memberSince } from "@/utils/format.util";
@@ -35,9 +36,17 @@ const ProfileInfo = ({
 
   return (
     <Stack gap="sm" style={{ flex: 1, minWidth: 0 }}>
-      <Title order={1} fz={{ base: 24, sm: 30 }} lh={1.15}>
-        {fullName}
-      </Title>
+      <Flex
+        gap="xs"
+        wrap="wrap"
+        align="center"
+        justify={{ base: "center", sm: "flex-start" }}
+      >
+        <Title order={1} fz={{ base: 24, sm: 30 }} lh={1.15}>
+          {fullName}
+        </Title>
+        {user.role === "admin" && <AdminBadge />}
+      </Flex>
 
       {showPrivateDetails && isPrivateUser(user) && (
         <Flex

@@ -5,6 +5,7 @@ import {
   IconPlusFilled,
   IconSearch,
   IconUser,
+  IconUserShield,
 } from "@tabler/icons-react";
 import { Link, useLocation } from "react-router-dom";
 import classes from "./MobileBottomNav.module.css";
@@ -12,10 +13,12 @@ import useUnreadCount from "@/hooks/chat/useUnreadCount";
 import UnreadIndicator from "./UnreadIndicator";
 import { motion } from "motion/react";
 import { springSnappy } from "@/theme/motion";
+import useIsAdmin from "@/hooks/auth/useIsAdmin";
 
 const MobileBottomNav = () => {
   const location = useLocation();
   const { unreadCount } = useUnreadCount();
+  const isAdmin = useIsAdmin();
 
   const navItems = [
     { icon: IconHome, label: "Acasă", path: "/", badge: 0 },
@@ -27,7 +30,12 @@ const MobileBottomNav = () => {
       path: "/messages",
       badge: unreadCount,
     },
-    { icon: IconUser, label: "Profil", path: "/profile", badge: 0 },
+    {
+      icon: isAdmin ? IconUserShield : IconUser,
+      label: "Profil",
+      path: "/profile",
+      badge: 0,
+    },
   ];
 
   return (

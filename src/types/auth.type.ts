@@ -14,10 +14,13 @@ export interface LoginDTO {
   password: string;
 }
 
+export type UserRole = "user" | "admin";
+
 export interface PublicUser {
   id: string | number;
   first_name: string;
   last_name: string;
+  role: UserRole;
   created_at: string;
 }
 
@@ -25,13 +28,10 @@ export interface PublicProfile extends PublicUser {
   rating: RatingSummary;
 }
 
-export type UserRole = "user" | "admin";
-
 export interface User extends PublicUser {
   email: string;
   phone_number: string;
   city: string;
-  role: UserRole;
   updated_at: string;
 }
 
