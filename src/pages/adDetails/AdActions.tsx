@@ -1,11 +1,12 @@
 import BackButton from "@/components/navigation/BackButton";
+import useIsAdmin from "@/hooks/auth/useIsAdmin";
 import { adsService } from "@/services/ads.service";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { AdDetailsDTO } from "@/types/ads.type";
-import { Button, Group } from "@mantine/core";
-import { IconPencil, IconTrash } from "@tabler/icons-react";
+import { Group } from "@mantine/core";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import AdActionsMenu from "./AdActionsMenu";
 import DeleteAdModal from "./DeleteAdModal";
 
 type AdActionsProps = {
@@ -14,9 +15,12 @@ type AdActionsProps = {
 
 const AdActions = ({ ad }: AdActionsProps) => {
   const user = useAuthStore((state) => state.user);
+  const isAdmin = useIsAdmin();
   const navigate = useNavigate();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+
   const isOwner = Boolean(user && String(ad.user.id) === String(user.id));
+  const canDelete = isOwner || isAdmin;
 
   const handleEdit = () => {
     navigate(`/ads/${ad.id}/edit`);
@@ -30,29 +34,16 @@ const AdActions = ({ ad }: AdActionsProps) => {
 
   return (
     <>
-      <Group justify="space-between" align="center" mb="xl" wrap="wrap">
+      <Group justify="space-between" align="center" mb="xl" wrap="nowrap">
         <BackButton mb={0} />
 
-        {isOwner && (
-          <Group gap="sm">
-            <Button
-              variant="light"
-              color="primary"
-              leftSection={<IconPencil size={16} />}
-              onClick={handleEdit}
-            >
-              Edit
-            </Button>
-
-            <Button
-              variant="light"
-              color="red"
-              leftSection={<IconTrash size={16} />}
-              onClick={() => setIsDeleteModalOpen(true)}
-            >
-              Delete
-            </Button>
-          </Group>
+        {canDelete && (
+          <AdActionsMenu
+            canEdit={isOwner}
+            isModeration={!isOwner}
+            onEdit={handleEdit}
+            onDelete={() => setIsDeleteModalOpen(true)}
+          />
         )}
       </Group>
 
