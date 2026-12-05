@@ -1,25 +1,69 @@
 import { useState } from "react";
-import { Alert, Button, Group, Modal, Stack, Text } from "@mantine/core";
+import {
+  Alert,
+  Button,
+  Group,
+  Modal,
+  Select,
+  Stack,
+  Text,
+  Textarea,
+} from "@mantine/core";
 import { IconAlertCircle, IconTrash } from "@tabler/icons-react";
 import { notifications } from "@mantine/notifications";
 import { getErrorMessage } from "@/utils/getErrorMessage.util";
+import {
+  AD_REMOVAL_NOTE_MAX,
+  AD_REMOVAL_REASONS,
+  type AdRemovalReason,
+  type DeleteAdPayload,
+} from "@/types/ads.type";
 
 type DeleteAdModalProps = {
   opened: boolean;
   onClose: () => void;
-  onConfirm: () => Promise<void>;
+  onConfirm: (removal?: DeleteAdPayload) => Promise<void>;
+  isModeration?: boolean;
 };
 
-const DeleteAdModal = ({ opened, onClose, onConfirm }: DeleteAdModalProps) => {
+const REASON_OPTIONS = AD_REMOVAL_REASONS.map((r) => ({ ...r }));
+
+const DeleteAdModal = ({
+  opened,
+  onClose,
+  onConfirm,
+  isModeration = false,
+}: DeleteAdModalProps) => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
+  const [reason, setReason] = useState<AdRemovalReason | null>(null);
+  const [note, setNote] = useState("");
+
+  const trimmedNote = note.trim();
+  const noteRequired = reason === "other";
+  const canConfirm =
+    !isModeration || (reason !== null && (!noteRequired || !!trimmedNote));
+
+  const resetForm = () => {
+    setError("");
+    setReason(null);
+    setNote("");
+  };
 
   const handleConfirm = async () => {
+    if (!canConfirm) return;
+
     setError("");
     setIsDeleting(true);
 
+    const removal: DeleteAdPayload | undefined =
+      isModeration && reason
+        ? { reason, ...(trimmedNote ? { note: trimmedNote } : {}) }
+        : undefined;
+
     try {
-      await onConfirm();
+      await onConfirm(removal);
+      resetForm();
 
       notifications.show({
         title: "Anunț șters",
@@ -36,11 +80,8 @@ const DeleteAdModal = ({ opened, onClose, onConfirm }: DeleteAdModalProps) => {
   };
 
   const handleClose = () => {
-    if (isDeleting) {
-      return;
-    }
-
-    setError("");
+    if (isDeleting) return;
+    resetForm();
     onClose();
   };
 
@@ -71,6 +112,34 @@ const DeleteAdModal = ({ opened, onClose, onConfirm }: DeleteAdModalProps) => {
           Anunțul și imaginile asociate vor fi șterse definitiv.
         </Text>
 
+        {isModeration && (
+          <>
+            <Select
+              label="Motivul ștergerii"
+              placeholder="Alege un motiv"
+              data={REASON_OPTIONS}
+              value={reason}
+              onChange={(value) => setReason(value as AdRemovalReason | null)}
+              allowDeselect={false}
+              required
+              disabled={isDeleting}
+            />
+
+            <Textarea
+              label="Detalii"
+              placeholder="Detalii despre motivul ștergerii"
+              value={note}
+              onChange={(e) => setNote(e.currentTarget.value)}
+              maxLength={AD_REMOVAL_NOTE_MAX}
+              autosize
+              minRows={2}
+              maxRows={5}
+              required={noteRequired}
+              disabled={isDeleting}
+            />
+          </>
+        )}
+
         {error && (
           <Alert
             color="red"
@@ -97,6 +166,7 @@ const DeleteAdModal = ({ opened, onClose, onConfirm }: DeleteAdModalProps) => {
             leftSection={<IconTrash size={16} />}
             onClick={() => void handleConfirm()}
             loading={isDeleting}
+            disabled={!canConfirm}
           >
             Șterge
           </Button>

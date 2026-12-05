@@ -2,7 +2,7 @@ import BackButton from "@/components/navigation/BackButton";
 import useIsAdmin from "@/hooks/auth/useIsAdmin";
 import { adsService } from "@/services/ads.service";
 import { useAuthStore } from "@/store/useAuthStore";
-import type { AdDetailsDTO } from "@/types/ads.type";
+import type { AdDetailsDTO, DeleteAdPayload } from "@/types/ads.type";
 import { Group } from "@mantine/core";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -26,8 +26,8 @@ const AdActions = ({ ad }: AdActionsProps) => {
     navigate(`/ads/${ad.id}/edit`);
   };
 
-  const handleDelete = async () => {
-    await adsService.delete(ad.id);
+  const handleDelete = async (removal?: DeleteAdPayload) => {
+    await adsService.delete(ad.id, removal);
     setIsDeleteModalOpen(false);
     navigate(-1);
   };
@@ -51,6 +51,7 @@ const AdActions = ({ ad }: AdActionsProps) => {
         opened={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
         onConfirm={handleDelete}
+        isModeration={!isOwner}
       />
     </>
   );

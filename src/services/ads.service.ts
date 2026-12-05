@@ -4,6 +4,7 @@ import type {
   AdDTO,
   AdImage,
   CreateAdDTO,
+  DeleteAdPayload,
   DeleteAdResponse,
   GetAdsFilters,
   UpdateAdDTO,
@@ -30,8 +31,13 @@ export const adsService = {
     return response.data;
   },
 
-  delete: async (id: string): Promise<DeleteAdResponse> => {
-    const response = await api.delete<DeleteAdResponse>(`/listings/${id}`);
+  delete: async (
+    id: string,
+    removal?: DeleteAdPayload,
+  ): Promise<DeleteAdResponse> => {
+    const response = await api.delete<DeleteAdResponse>(`/listings/${id}`, {
+      data: removal,
+    });
     return response.data;
   },
 
