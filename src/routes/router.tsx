@@ -23,6 +23,8 @@ import ActiveSessions from "@/pages/profile/ActiveSessions";
 import Messages from "@/pages/messages/Messages";
 import SellerReviews from "@/pages/reviews/SellerReviews";
 import MyReviews from "@/pages/profile/MyReviews";
+import AdminRoute from "./AdminRoute";
+import AdminUsers from "@/pages/admin/AdminUsers";
 
 const router = createBrowserRouter([
   {
@@ -85,6 +87,10 @@ const router = createBrowserRouter([
             element: <MyReviews />,
           },
           { path: "messages/:conversationId?", element: <Messages /> },
+          {
+            element: <AdminRoute />,
+            children: [{ path: "admin/users", element: <AdminUsers /> }],
+          },
         ],
       },
     ],

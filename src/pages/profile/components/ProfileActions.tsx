@@ -5,6 +5,7 @@ import {
   IconEdit,
   IconKey,
   IconLogout,
+  IconShieldCheck,
   IconStar,
   IconTrash,
 } from "@tabler/icons-react";
@@ -12,6 +13,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DeleteAccountModal from "./DeleteAccountModal";
 import { authService } from "@/services/auth.service";
+import useIsAdmin from "@/hooks/auth/useIsAdmin";
 
 const ProfileActions = () => {
   const navigate = useNavigate();
@@ -25,6 +27,8 @@ const ProfileActions = () => {
   const handleAccountDeleted = () => {
     navigate("/login", { replace: true });
   };
+
+  const isAdmin = useIsAdmin();
 
   return (
     <>
@@ -42,6 +46,18 @@ const ProfileActions = () => {
         </Menu.Target>
 
         <Menu.Dropdown>
+          {isAdmin && (
+            <>
+              <Menu.Item
+                leftSection={<IconShieldCheck size={16} />}
+                onClick={() => navigate("/admin/users")}
+              >
+                Administrare
+              </Menu.Item>
+              <Menu.Divider />
+            </>
+          )}
+
           <Menu.Item
             leftSection={<IconEdit size={16} />}
             onClick={() => navigate("/profile/edit")}
