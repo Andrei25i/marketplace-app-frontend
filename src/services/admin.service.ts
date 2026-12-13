@@ -1,0 +1,33 @@
+import { api } from "@/api/api";
+import type {
+  AdminUserDTO,
+  AdminUsersPage,
+  AdminUsersParams,
+  CreateAdminDTO,
+} from "@/types/admin.type";
+import type { UserRole } from "@/types/auth.type";
+
+export const adminService = {
+  getUsers: async ({
+    search,
+    role,
+    page,
+  }: AdminUsersParams): Promise<AdminUsersPage> => {
+    const { data } = await api.get<AdminUsersPage>("/admin/users", {
+      params: { search: search || undefined, role, page },
+    });
+    return data;
+  },
+
+  createAdmin: async (payload: CreateAdminDTO): Promise<AdminUserDTO> => {
+    const { data } = await api.post<AdminUserDTO>("/admin/users", payload);
+    return data;
+  },
+
+  setRole: async (id: string, role: UserRole): Promise<AdminUserDTO> => {
+    const { data } = await api.patch<AdminUserDTO>(`/admin/users/${id}/role`, {
+      role,
+    });
+    return data;
+  },
+};
