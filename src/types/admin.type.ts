@@ -11,9 +11,11 @@ export interface AdminUserDTO {
   created_at: string;
 }
 
+export type AdminUsersFilter = "all" | "admin" | "user" | "disabled";
+
 export interface AdminUsersParams {
   search: string;
-  role?: UserRole;
+  filter: AdminUsersFilter;
   page: number;
 }
 
