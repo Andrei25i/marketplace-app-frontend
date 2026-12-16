@@ -24,6 +24,8 @@ import { useState } from "react";
 import AdminUserRow from "./components/AdminUserRow";
 import ChangeRoleModal from "./components/ChangeRoleModal";
 import CreateAdminModal from "./components/CreateAdminModal";
+import DisableUserModal from "@/components/admin/DisableUserModal";
+import EnableUserModal from "./components/EnableUserModal";
 
 const ALL_ROLES = "all";
 
@@ -33,6 +35,8 @@ const ROLE_OPTIONS = [
   { value: "user", label: "Utilizatori" },
 ];
 
+type UserAction = "role" | "disable" | "enable";
+
 const AdminUsers = () => {
   const currentUserId = useCurrentUserId();
   const { params, setParams } = useAdminUsersParams();
@@ -40,8 +44,11 @@ const AdminUsers = () => {
     useAdminUsers(params);
 
   const [search, setSearch] = useState(params.search);
-  const [roleTarget, setRoleTarget] = useState<AdminUserDTO | null>(null);
-  const [roleOpened, roleModal] = useDisclosure(false);
+  const [selected, setSelected] = useState<{
+    user: AdminUserDTO;
+    action: UserAction;
+  } | null>(null);
+  const [actionOpened, actionModal] = useDisclosure(false);
   const [createOpened, createModal] = useDisclosure(false);
 
   const applySearch = useDebouncedCallback((value: string) => {
@@ -56,9 +63,9 @@ const AdminUsers = () => {
     });
   };
 
-  const openRoleModal = (user: AdminUserDTO) => {
-    setRoleTarget(user);
-    roleModal.open();
+  const openAction = (user: AdminUserDTO, action: UserAction) => {
+    setSelected({ user, action });
+    actionModal.open();
   };
 
   return (
@@ -131,7 +138,9 @@ const AdminUsers = () => {
                 key={user.id}
                 user={user}
                 isSelf={user.id === currentUserId}
-                onChangeRole={() => openRoleModal(user)}
+                onChangeRole={() => openAction(user, "role")}
+                onDisable={() => openAction(user, "disable")}
+                onEnable={() => openAction(user, "enable")}
               />
             ))}
 
@@ -150,11 +159,27 @@ const AdminUsers = () => {
         )}
       </Stack>
 
-      {roleTarget && (
+      {selected?.action === "role" && (
         <ChangeRoleModal
-          user={roleTarget}
-          opened={roleOpened}
-          onClose={roleModal.close}
+          user={selected.user}
+          opened={actionOpened}
+          onClose={actionModal.close}
+        />
+      )}
+
+      {selected?.action === "disable" && (
+        <DisableUserModal
+          user={selected.user}
+          opened={actionOpened}
+          onClose={actionModal.close}
+        />
+      )}
+
+      {selected?.action === "enable" && (
+        <EnableUserModal
+          user={selected.user}
+          opened={actionOpened}
+          onClose={actionModal.close}
         />
       )}
 

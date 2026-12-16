@@ -9,6 +9,13 @@ export const formatPrice = (value: number | string): string => {
   }).format(numericValue);
 };
 
+export const formatDate = (date: string) =>
+  new Intl.DateTimeFormat("ro-RO", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(date));
+
 export const timeAgo = (dateInput: string | Date | number): string => {
   if (!dateInput) return "";
 

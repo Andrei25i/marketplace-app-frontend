@@ -7,6 +7,7 @@ export interface AdminUserDTO {
   email: string;
   role: UserRole;
   disabled_at: string | null;
+  disabled_reason: string | null;
   created_at: string;
 }
 
@@ -24,3 +25,24 @@ export interface AdminUsersPage {
 }
 
 export type CreateAdminDTO = Omit<RegisterDTO, "password">;
+
+export type AccountDisableReason =
+  "fraud" | "spam" | "abuse" | "prohibited" | "other";
+
+export const ACCOUNT_DISABLE_REASONS = [
+  { value: "fraud", label: "Fraudă sau tentativă de înșelăciune" },
+  { value: "spam", label: "Spam sau anunțuri repetate" },
+  { value: "abuse", label: "Comportament abuziv sau hărțuire" },
+  { value: "prohibited", label: "Vânzare de produse sau servicii interzise" },
+  { value: "other", label: "Alt motiv" },
+] as const satisfies ReadonlyArray<{
+  value: AccountDisableReason;
+  label: string;
+}>;
+
+export const ACCOUNT_DISABLE_NOTE_MAX = 400;
+
+export type DisableUserPayload = {
+  reason: AccountDisableReason;
+  note?: string;
+};

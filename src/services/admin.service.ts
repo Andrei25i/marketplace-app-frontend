@@ -4,6 +4,7 @@ import type {
   AdminUsersPage,
   AdminUsersParams,
   CreateAdminDTO,
+  DisableUserPayload,
 } from "@/types/admin.type";
 import type { UserRole } from "@/types/auth.type";
 
@@ -28,6 +29,22 @@ export const adminService = {
     const { data } = await api.patch<AdminUserDTO>(`/admin/users/${id}/role`, {
       role,
     });
+    return data;
+  },
+
+  disableUser: async (
+    id: string,
+    payload: DisableUserPayload,
+  ): Promise<AdminUserDTO> => {
+    const { data } = await api.patch<AdminUserDTO>(
+      `/admin/users/${id}/disable`,
+      payload,
+    );
+    return data;
+  },
+
+  enableUser: async (id: string): Promise<AdminUserDTO> => {
+    const { data } = await api.patch<AdminUserDTO>(`/admin/users/${id}/enable`);
     return data;
   },
 };
