@@ -17,6 +17,7 @@ import {
   IconLock,
   IconMail,
   IconUser,
+  IconUserOff,
 } from "@tabler/icons-react";
 import { Form, Link } from "react-router-dom";
 
@@ -31,6 +32,7 @@ const Login = () => {
     generalError,
     isLoading,
     handleSubmit,
+    disabledMessage,
   } = useLoginForm();
 
   return (
@@ -102,6 +104,19 @@ const Login = () => {
                 data-form-error
               >
                 {generalError}
+              </Alert>
+            )}
+
+            {disabledMessage && (
+              <Alert
+                variant="light"
+                color="red"
+                radius="md"
+                title="Cont dezactivat"
+                icon={<IconUserOff size={18} />}
+                mt="sm"
+              >
+                {disabledMessage}
               </Alert>
             )}
 

@@ -8,11 +8,14 @@ import ProfileHeaderSkeleton from "./components/ProfileHeaderSkeleton";
 import PublicProfileActions from "./components/PublicProfileActions";
 import UserAdsSection from "./components/UserAdsSection";
 import UserReviewsSection from "./components/UserReviewsSection";
+import useIsAdmin from "@/hooks/auth/useIsAdmin";
+import PublicProfileAdminMenu from "./components/PublicProfileAdminMenu";
 
 const PublicUserProfile = () => {
   const { id } = useParams();
   const currentUserId = useCurrentUserId();
   const { user, isLoading, error, refetch } = usePublicUser(id);
+  const isAdmin = useIsAdmin();
 
   if (!isLoading && (error || !user)) {
     return (
@@ -27,6 +30,7 @@ const PublicUserProfile = () => {
   }
 
   const isOwnProfile = currentUserId === id;
+  const canDisable = isAdmin && !isOwnProfile && user?.role !== "admin";
   const reviewsTo = `/user/${id}/reviews`;
 
   return (
@@ -36,6 +40,7 @@ const PublicUserProfile = () => {
           user={user}
           rating={user.rating}
           reviewsTo={reviewsTo}
+          menu={canDisable ? <PublicProfileAdminMenu user={user} /> : undefined}
           actions={
             isOwnProfile ? undefined : (
               <PublicProfileActions userId={String(user.id)} />

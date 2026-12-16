@@ -1,5 +1,5 @@
-import { Box, Button, Center, Text, Transition } from "@mantine/core";
-import { IconArrowDown } from "@tabler/icons-react";
+import { Box, Button, Center, Group, Text, Transition } from "@mantine/core";
+import { IconArrowDown, IconUserOff } from "@tabler/icons-react";
 import { useCallback, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import RequestErrorAlert from "@/components/ui/feedback/RequestErrorAlert";
@@ -42,6 +42,7 @@ const ConversationPanel = ({ conversationId }: ConversationPanelProps) => {
     error: conversationError,
     refetch: refetchConversation,
   } = useConversation(conversationId);
+  const isRecipientDisabled = conversation?.other_user.is_disabled ?? false;
 
   usePresenceSubscription(conversation ? [conversation.other_user.id] : []);
 
@@ -171,6 +172,7 @@ const ConversationPanel = ({ conversationId }: ConversationPanelProps) => {
           conversation && (
             <ConversationMenu
               otherUserId={conversation.other_user.id}
+              showProfileLink={!isRecipientDisabled}
               onHide={() => setIsHideOpen(true)}
             />
           )
@@ -212,20 +214,35 @@ const ConversationPanel = ({ conversationId }: ConversationPanelProps) => {
         </Transition>
       </Box>
 
-      <MessageComposer
-        onSend={handleSend}
-        ad={ad}
-        onRemoveAd={clearAd}
-        editing={editing}
-        isSavingEdit={editMessage.isPending}
-        onSaveEdit={handleSaveEdit}
-        onCancelEdit={() => setEditing(null)}
-        onTyping={notifyTyping}
-        onTypingStop={stopTyping}
-        onSendVoice={handleSendVoice}
-        onRecordingStart={startRecording}
-        onRecordingStop={stopRecording}
-      />
+      {isRecipientDisabled ? (
+        <Group
+          justify="center"
+          gap="xs"
+          p="md"
+          wrap="nowrap"
+          className={classes.composer}
+        >
+          <IconUserOff size={18} color="var(--mantine-color-gray-6)" />
+          <Text size="sm" c="dimmed">
+            Acest cont nu mai este disponibil.
+          </Text>
+        </Group>
+      ) : (
+        <MessageComposer
+          onSend={handleSend}
+          ad={ad}
+          onRemoveAd={clearAd}
+          editing={editing}
+          isSavingEdit={editMessage.isPending}
+          onSaveEdit={handleSaveEdit}
+          onCancelEdit={() => setEditing(null)}
+          onTyping={notifyTyping}
+          onTypingStop={stopTyping}
+          onSendVoice={handleSendVoice}
+          onRecordingStart={startRecording}
+          onRecordingStop={stopRecording}
+        />
+      )}
 
       <ChatConfirmModal
         opened={deleting !== null}

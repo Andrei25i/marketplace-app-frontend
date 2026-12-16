@@ -62,7 +62,7 @@ const ProfileHeader = ({
           />
 
           {actions && (
-            <Flex visibleFrom="sm" gap="lg">
+            <Flex visibleFrom="sm" gap="lg" pr={menu ? "xl" : undefined}>
               <Divider orientation="vertical" />
 
               <Box w={190}>{actions}</Box>

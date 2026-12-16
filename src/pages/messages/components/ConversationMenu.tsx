@@ -4,10 +4,15 @@ import { Link } from "react-router-dom";
 
 type ConversationMenuProps = {
   otherUserId: string;
+  showProfileLink: boolean;
   onHide: () => void;
 };
 
-const ConversationMenu = ({ otherUserId, onHide }: ConversationMenuProps) => (
+const ConversationMenu = ({
+  otherUserId,
+  showProfileLink,
+  onHide,
+}: ConversationMenuProps) => (
   <Menu position="bottom-end" shadow="md" radius="md">
     <Menu.Target>
       <ActionIcon
@@ -22,14 +27,18 @@ const ConversationMenu = ({ otherUserId, onHide }: ConversationMenuProps) => (
     </Menu.Target>
 
     <Menu.Dropdown>
-      <Menu.Item
-        component={Link}
-        to={`/user/${otherUserId}`}
-        leftSection={<IconUser size={16} />}
-      >
-        Vezi profilul
-      </Menu.Item>
-      <Menu.Divider />
+      {showProfileLink && (
+        <>
+          <Menu.Item
+            component={Link}
+            to={`/user/${otherUserId}`}
+            leftSection={<IconUser size={16} />}
+          >
+            Vezi profilul
+          </Menu.Item>
+          <Menu.Divider />
+        </>
+      )}
       <Menu.Item
         color="red"
         leftSection={<IconTrash size={16} />}

@@ -60,36 +60,50 @@ const ConversationHeader = ({
         </ActionIcon>
 
         {otherUser ? (
-          <UnstyledButton
-            component={Link}
-            to={`/user/${otherUser.id}`}
-            style={{ minWidth: 0 }}
-          >
-            <Group wrap="nowrap" gap="sm">
+          otherUser.is_disabled ? (
+            <Group wrap="nowrap" gap="sm" style={{ minWidth: 0 }}>
               <ChatAvatar user={otherUser} size={40} />
               <Box style={{ minWidth: 0 }}>
-                <Text fw={600} truncate>
+                <Text fw={600} truncate c="dimmed">
                   {getFullName(otherUser)}
                 </Text>
-                {activity ? (
-                  <Text size="xs" c="primary" fs="italic">
-                    {activity === "recording"
-                      ? "înregistrează un mesaj vocal..."
-                      : "scrie..."}
-                  </Text>
-                ) : (
-                  lastSeen && (
-                    <Text
-                      size="xs"
-                      c={presence?.is_online ? "green" : "dimmed"}
-                    >
-                      {lastSeen}
-                    </Text>
-                  )
-                )}
+                <Text size="xs" c="dimmed">
+                  Cont indisponibil
+                </Text>
               </Box>
             </Group>
-          </UnstyledButton>
+          ) : (
+            <UnstyledButton
+              component={Link}
+              to={`/user/${otherUser.id}`}
+              style={{ minWidth: 0 }}
+            >
+              <Group wrap="nowrap" gap="sm">
+                <ChatAvatar user={otherUser} size={40} />
+                <Box style={{ minWidth: 0 }}>
+                  <Text fw={600} truncate>
+                    {getFullName(otherUser)}
+                  </Text>
+                  {activity ? (
+                    <Text size="xs" c="primary" fs="italic">
+                      {activity === "recording"
+                        ? "înregistrează un mesaj vocal..."
+                        : "scrie..."}
+                    </Text>
+                  ) : (
+                    lastSeen && (
+                      <Text
+                        size="xs"
+                        c={presence?.is_online ? "green" : "dimmed"}
+                      >
+                        {lastSeen}
+                      </Text>
+                    )
+                  )}
+                </Box>
+              </Group>
+            </UnstyledButton>
+          )
         ) : (
           <Group wrap="nowrap" gap="sm">
             <Skeleton circle height={40} />
