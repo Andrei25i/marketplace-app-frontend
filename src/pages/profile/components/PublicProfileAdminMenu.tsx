@@ -18,9 +18,10 @@ const PublicProfileAdminMenu = ({ user }: PublicProfileAdminMenuProps) => {
   const navigate = useNavigate();
 
   const showInAdminList = (email: string) =>
-    navigate(`/admin/users?role=user&search=${encodeURIComponent(email)}`, {
-      replace: true,
-    });
+    navigate(
+      `/admin/users?filter=disabled&search=${encodeURIComponent(email)}`,
+      { replace: true },
+    );
 
   return (
     <>

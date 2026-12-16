@@ -1,6 +1,7 @@
 import { api } from "@/api/api";
 import type {
   AdminUserDTO,
+  AdminUsersFilter,
   AdminUsersPage,
   AdminUsersParams,
   CreateAdminDTO,
@@ -8,14 +9,20 @@ import type {
 } from "@/types/admin.type";
 import type { UserRole } from "@/types/auth.type";
 
+const filterQuery = (filter: AdminUsersFilter) => {
+  if (filter === "disabled") return { status: "disabled" };
+  if (filter === "all") return {};
+  return { role: filter };
+};
+
 export const adminService = {
   getUsers: async ({
     search,
-    role,
+    filter,
     page,
   }: AdminUsersParams): Promise<AdminUsersPage> => {
     const { data } = await api.get<AdminUsersPage>("/admin/users", {
-      params: { search: search || undefined, role, page },
+      params: { search: search || undefined, ...filterQuery(filter), page },
     });
     return data;
   },

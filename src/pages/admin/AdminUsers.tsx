@@ -4,8 +4,7 @@ import RequestErrorAlert from "@/components/ui/feedback/RequestErrorAlert";
 import { useAdminUsers } from "@/hooks/admin/useAdminUsers";
 import useAdminUsersParams from "@/hooks/admin/useAdminUsersParams";
 import useCurrentUserId from "@/hooks/auth/useCurrentUserId";
-import type { AdminUserDTO } from "@/types/admin.type";
-import type { UserRole } from "@/types/auth.type";
+import type { AdminUserDTO, AdminUsersFilter } from "@/types/admin.type";
 import {
   Button,
   Center,
@@ -27,12 +26,11 @@ import CreateAdminModal from "./components/CreateAdminModal";
 import DisableUserModal from "@/components/admin/DisableUserModal";
 import EnableUserModal from "./components/EnableUserModal";
 
-const ALL_ROLES = "all";
-
-const ROLE_OPTIONS = [
-  { value: ALL_ROLES, label: "Toți" },
+const FILTER_OPTIONS: { value: AdminUsersFilter; label: string }[] = [
+  { value: "all", label: "Toți" },
   { value: "admin", label: "Administratori" },
   { value: "user", label: "Utilizatori" },
+  { value: "disabled", label: "Dezactivați" },
 ];
 
 type UserAction = "role" | "disable" | "enable";
@@ -51,16 +49,14 @@ const AdminUsers = () => {
   const [actionOpened, actionModal] = useDisclosure(false);
   const [createOpened, createModal] = useDisclosure(false);
 
+  const isDisabledFilter = params.filter === "disabled";
+
   const applySearch = useDebouncedCallback((value: string) => {
     setParams({ ...params, search: value.trim(), page: 1 });
   }, 300);
 
-  const handleRoleFilter = (value: string) => {
-    setParams({
-      ...params,
-      role: value === ALL_ROLES ? undefined : (value as UserRole),
-      page: 1,
-    });
+  const handleFilter = (value: string) => {
+    setParams({ ...params, filter: value as AdminUsersFilter, page: 1 });
   };
 
   const openAction = (user: AdminUserDTO, action: UserAction) => {
@@ -105,9 +101,9 @@ const AdminUsers = () => {
             style={{ flex: 1 }}
           />
           <SegmentedControl
-            data={ROLE_OPTIONS}
-            value={params.role ?? ALL_ROLES}
-            onChange={handleRoleFilter}
+            data={FILTER_OPTIONS}
+            value={params.filter}
+            onChange={handleFilter}
           />
         </Flex>
 
@@ -122,8 +118,16 @@ const AdminUsers = () => {
 
         {!error && data?.items.length === 0 && (
           <EmptyResults
-            title="Niciun utilizator găsit"
-            message="Încearcă alt nume, alt email sau alt filtru."
+            title={
+              isDisabledFilter
+                ? "Niciun cont dezactivat"
+                : "Niciun utilizator găsit"
+            }
+            message={
+              isDisabledFilter && !params.search
+                ? "Nu există conturi dezactivate."
+                : "Încearcă alt nume, alt email sau alt filtru."
+            }
           />
         )}
 
