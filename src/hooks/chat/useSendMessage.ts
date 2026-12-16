@@ -18,6 +18,8 @@ import { notifications } from "@mantine/notifications";
 import { getErrorMessage } from "@/utils/getErrorMessage.util";
 import { useCallback } from "react";
 import axios from "axios";
+import { queryClient } from "@/api/queryClient";
+import { chatKeys } from "./chatKeys";
 
 const outbox = () => useChatOutboxStore.getState();
 
@@ -142,6 +144,15 @@ const useSendMessage = (
       if (axios.isAxiosError(error) && error.response?.status === 400) {
         outbox().patch(message.conversation_id, clientId, {
           local_attachment_ids: undefined,
+        });
+      }
+
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
+        void queryClient.invalidateQueries({
+          queryKey: chatKeys.conversation(message.conversation_id),
+        });
+        void queryClient.invalidateQueries({
+          queryKey: chatKeys.conversations(),
         });
       }
 
