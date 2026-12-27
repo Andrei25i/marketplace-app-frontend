@@ -48,3 +48,47 @@ export type DisableUserPayload = {
   reason: AccountDisableReason;
   note?: string;
 };
+
+export const ADMIN_ACTION_TYPES = [
+  "ad_delete",
+  "user_disable",
+  "user_enable",
+  "role_grant",
+  "role_revoke",
+  "admin_create",
+] as const;
+
+export type AdminActionType = (typeof ADMIN_ACTION_TYPES)[number];
+
+export type TargetUserStatus = "active" | "disabled" | "deleted";
+
+export interface AdminActionDTO {
+  id: string;
+  action: AdminActionType;
+  actor_id: string | null;
+  actor_name: string;
+  target_user_id: string | null;
+  target_user_name: string | null;
+  target_user_email: string | null;
+  target_user_status: TargetUserStatus;
+  ad_id: string | null;
+  ad_title: string | null;
+  reason: string | null;
+  note: string | null;
+  created_at: string;
+}
+
+export interface AdminActionsParams {
+  search: string;
+  action: AdminActionType | null;
+  targetUserId: string | null;
+  page: number;
+}
+
+export interface AdminActionsPage {
+  items: AdminActionDTO[];
+  total: number;
+  page: number;
+  totalPages: number;
+  target_user: { id: string; name: string } | null;
+}

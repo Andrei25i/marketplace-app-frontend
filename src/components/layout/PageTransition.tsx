@@ -7,12 +7,17 @@ type PageTransitionProps = {
   children: ReactNode;
 };
 
+const isTransitionGroup = (handle: unknown) =>
+  typeof handle === "object" && handle !== null && "transitionGroup" in handle;
+
 const PageTransition = ({ children }: PageTransitionProps) => {
-  const routeId = useMatches().at(-1)?.id;
+  const matches = useMatches();
+  const group = matches.find((match) => isTransitionGroup(match.handle));
+  const transitionKey = (group ?? matches.at(-1))?.id;
 
   return (
     <motion.div
-      key={routeId}
+      key={transitionKey}
       variants={fadeInUp}
       initial="hidden"
       animate="visible"

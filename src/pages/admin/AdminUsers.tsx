@@ -1,4 +1,3 @@
-import BackButton from "@/components/navigation/BackButton";
 import EmptyResults from "@/components/ui/feedback/EmptyResults";
 import RequestErrorAlert from "@/components/ui/feedback/RequestErrorAlert";
 import { useAdminUsers } from "@/hooks/admin/useAdminUsers";
@@ -66,8 +65,7 @@ const AdminUsers = () => {
 
   return (
     <>
-      <BackButton />
-      <Stack gap="lg" pb={60} maw={900} mx="auto">
+      <Stack gap="lg">
         <Group justify="space-between">
           <Stack gap={2}>
             <Title order={1} size="h3">
