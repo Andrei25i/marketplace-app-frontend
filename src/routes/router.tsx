@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
 import Register from "../pages/auth/Register";
@@ -25,6 +25,8 @@ import SellerReviews from "@/pages/reviews/SellerReviews";
 import MyReviews from "@/pages/profile/MyReviews";
 import AdminRoute from "./AdminRoute";
 import AdminUsers from "@/pages/admin/AdminUsers";
+import AdminActions from "@/pages/admin/AdminActions";
+import AdminLayout from "@/layouts/AdminLayout";
 
 const router = createBrowserRouter([
   {
@@ -89,7 +91,18 @@ const router = createBrowserRouter([
           { path: "messages/:conversationId?", element: <Messages /> },
           {
             element: <AdminRoute />,
-            children: [{ path: "admin/users", element: <AdminUsers /> }],
+            children: [
+              {
+                path: "admin",
+                element: <AdminLayout />,
+                handle: { transitionGroup: true },
+                children: [
+                  { index: true, element: <Navigate to="users" replace /> },
+                  { path: "users", element: <AdminUsers /> },
+                  { path: "actions", element: <AdminActions /> },
+                ],
+              },
+            ],
           },
         ],
       },
