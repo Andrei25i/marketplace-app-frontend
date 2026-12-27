@@ -1,5 +1,7 @@
 import { api } from "@/api/api";
 import type {
+  AdminActionsPage,
+  AdminActionsParams,
   AdminUserDTO,
   AdminUsersFilter,
   AdminUsersPage,
@@ -52,6 +54,23 @@ export const adminService = {
 
   enableUser: async (id: string): Promise<AdminUserDTO> => {
     const { data } = await api.patch<AdminUserDTO>(`/admin/users/${id}/enable`);
+    return data;
+  },
+
+  getActions: async ({
+    search,
+    action,
+    targetUserId,
+    page,
+  }: AdminActionsParams): Promise<AdminActionsPage> => {
+    const { data } = await api.get<AdminActionsPage>("/admin/actions", {
+      params: {
+        search: search || undefined,
+        action: action ?? undefined,
+        targetUserId: targetUserId ?? undefined,
+        page,
+      },
+    });
     return data;
   },
 };
