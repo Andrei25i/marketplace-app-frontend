@@ -16,6 +16,15 @@ export const formatDate = (date: string) =>
     year: "numeric",
   }).format(new Date(date));
 
+export const formatDateTime = (date: string) =>
+  new Intl.DateTimeFormat("ro-RO", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(date));
+
 export const timeAgo = (dateInput: string | Date | number): string => {
   if (!dateInput) return "";
 
