@@ -14,6 +14,7 @@ import {
 } from "@mantine/core";
 import {
   IconDotsVertical,
+  IconHistory,
   IconShieldCheck,
   IconShieldOff,
   IconUserCheck,
@@ -117,6 +118,15 @@ const AdminUserRow = ({
             </Menu.Target>
 
             <Menu.Dropdown>
+              <Menu.Item
+                component={Link}
+                to={`/admin/actions?targetUserId=${user.id}`}
+                leftSection={<IconHistory size={16} />}
+              >
+                Istoric acțiuni
+              </Menu.Item>
+              <Menu.Divider />
+
               {isDisabled ? (
                 <Menu.Item
                   leftSection={<IconUserCheck size={16} />}
