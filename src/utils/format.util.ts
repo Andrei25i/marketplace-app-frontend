@@ -75,3 +75,19 @@ export const memberSince = (date: string) =>
     month: "long",
     year: "numeric",
   }).format(new Date(date));
+
+const numberFormat = new Intl.NumberFormat("ro-RO");
+
+export const formatNumber = (value: number) => numberFormat.format(value);
+
+export const formatShortDate = (date: string) =>
+  new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short" }).format(
+    new Date(`${date}T00:00:00`),
+  );
+
+export const formatCount = (count: number, one: string, many: string) => {
+  if (count === 1) return `1 ${one}`;
+  const rest = count % 100;
+  const value = formatNumber(count);
+  return rest >= 1 && rest <= 19 ? `${value} ${many}` : `${value} de ${many}`;
+};
