@@ -27,6 +27,7 @@ import AdminRoute from "./AdminRoute";
 import AdminUsers from "@/pages/admin/AdminUsers";
 import AdminActions from "@/pages/admin/AdminActions";
 import AdminLayout from "@/layouts/AdminLayout";
+import AdminStats from "@/pages/admin/AdminStats";
 
 const router = createBrowserRouter([
   {
@@ -97,7 +98,8 @@ const router = createBrowserRouter([
                 element: <AdminLayout />,
                 handle: { transitionGroup: true },
                 children: [
-                  { index: true, element: <Navigate to="users" replace /> },
+                  { index: true, element: <Navigate to="stats" replace /> },
+                  { path: "stats", element: <AdminStats /> },
                   { path: "users", element: <AdminUsers /> },
                   { path: "actions", element: <AdminActions /> },
                 ],

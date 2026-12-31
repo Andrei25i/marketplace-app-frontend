@@ -21,6 +21,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@mantine/carousel": "^9.6.0",
+    "@mantine/charts": "^9.6.2",
     "@mantine/core": "^9.6.0",
     "@mantine/hooks": "^9.6.0",
     "@mantine/notifications": "^9.6.2",
@@ -33,6 +34,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2",
+    "recharts": "^3.11.3",
     "socket.io-client": "^4.8.4",
     "zustand": "^5.0.15"
   },

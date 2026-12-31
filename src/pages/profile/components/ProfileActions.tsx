@@ -50,7 +50,7 @@ const ProfileActions = () => {
             <>
               <Menu.Item
                 leftSection={<IconShieldCheck size={16} />}
-                onClick={() => navigate("/admin/users")}
+                onClick={() => navigate("/admin")}
               >
                 Administrare
               </Menu.Item>

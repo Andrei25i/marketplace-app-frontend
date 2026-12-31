@@ -10,6 +10,7 @@ import type {
   DisableUserPayload,
 } from "@/types/admin.type";
 import type { UserRole } from "@/types/auth.type";
+import type { AdminStatsDTO } from "@/types/stats.type";
 
 const filterQuery = (filter: AdminUsersFilter) => {
   if (filter === "disabled") return { status: "disabled" };
@@ -71,6 +72,11 @@ export const adminService = {
         page,
       },
     });
+    return data;
+  },
+
+  getStats: async (): Promise<AdminStatsDTO> => {
+    const { data } = await api.get<AdminStatsDTO>("/admin/stats");
     return data;
   },
 };

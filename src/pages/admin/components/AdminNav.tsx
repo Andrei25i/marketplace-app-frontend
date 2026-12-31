@@ -1,5 +1,5 @@
 import { Tabs } from "@mantine/core";
-import { IconHistory, IconUsers } from "@tabler/icons-react";
+import { IconChartBar, IconHistory, IconUsers } from "@tabler/icons-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const AdminNav = () => {
@@ -12,6 +12,10 @@ const AdminNav = () => {
       onChange={(value) => value && navigate(value, { replace: true })}
     >
       <Tabs.List>
+        <Tabs.Tab value="/admin/stats" leftSection={<IconChartBar size={16} />}>
+          Statistici
+        </Tabs.Tab>
+
         <Tabs.Tab value="/admin/users" leftSection={<IconUsers size={16} />}>
           Utilizatori
         </Tabs.Tab>
